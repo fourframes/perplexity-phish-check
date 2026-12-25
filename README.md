@@ -51,6 +51,8 @@ Example Cron Job (Linux/macOS)
 
 ### Important Notes
 
+- Unread emails: An email is marked as read only after its result has been sent. If an email can't be evaluated, you receive a `NOT CHECKED` notice instead. If sending fails, the email stays unread and is tried again on the next run.
+- Mail server certificates: The script only connects to IMAP and SMTP servers with a valid certificate that matches `IMAP_SERVER` and `SMTP_SERVER`. For a server with your own CA, set `SSL_CERT_FILE` in your environment to a bundle that contains the public CAs and your own.
 - Email Retention: The script does not delete or move emails from the dedicated mailbox after processing them. You may need to manually manage or archive these emails based on your needs.
 - Security: Ensure that sensitive information such as passwords and API keys are stored securely in your .env file and never hardcoded in the source code.
 
